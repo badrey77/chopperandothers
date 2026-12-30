@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chopper Rescue</title>
+<meta name="claude:search" content="A side-scrolling helicopter action game. Fly a rescue chopper through jungle, desert, mountain, offshore and ruined-city missions, fight ground and air units, land to load hostages, fly them to a pad and beat a boss. Illustrated layered landscapes with weather. Keyboard, gamepad or touch. In the spirit of Choplifter.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="menu">
+<canvas id="screen" aria-label="Game view"></canvas>
+
+<main id="menu" class="view">
+  <header>
+    <h1>Chopper Rescue</h1>
+    <button type="button" class="mute quiet">Sound on</button>
+  </header>
+  <section class="brief" aria-live="polite">
+    <h2 id="m-name"></h2>
+    <p id="m-brief"></p>
+    <p id="m-goal"></p>
+    <div class="go">
+      <button type="button" id="fly" class="main">Fly mission</button>
+      <div id="diff" role="group" aria-label="Difficulty"></div>
+    </div>
+  </section>
+  <div id="missions" role="group" aria-label="Missions"></div>
+  <p class="keys"><span><kbd>Arrows</kbd> or <kbd>WASD</kbd> fly</span><span><kbd>Space</kbd> gun</span><span><kbd>X</kbd> missile</span><span><kbd>C</kbd> bomb</span><span><kbd>P</kbd> pause</span><span>Hold the gun to keep facing one way</span></p>
+  <p class="thumbs">Drag on the left half to steer. Weapons are on the right. Turn your phone sideways for the best view.</p>
+</main>
+
+<section id="pause" class="view sheet" aria-label="Paused">
+  <div>
+    <h2>Paused</h2>
+    <dl class="help">
+      <div><dt>Fly</dt><dd>Arrows or WASD</dd></div><div><dt>Gun</dt><dd>Space or J</dd></div><div><dt>Missile</dt><dd>X or K</dd></div><div><dt>Bomb</dt><dd>C or L</dd></div>
+    </dl>
+    <p>Shoot a prison open, land beside the hostages, then unload at a pad with a red cross tent. Pads also repair and rearm you.</p>
+    <nav><button type="button" id="resume" class="main">Resume</button><button type="button" id="restart">Restart mission</button><button type="button" id="quit">Quit to menu</button><button type="button" class="mute">Sound on</button></nav>
+  </div>
+</section>
+
+<section id="debrief" class="view sheet" aria-label="Mission result">
+  <div>
+    <h2 id="d-title"></h2>
+    <p id="d-why"></p>
+    <dl id="d-stats"></dl>
+    <nav><button type="button" id="next" class="main">Next mission</button><button type="button" id="again">Play again</button><button type="button" id="back">Mission select</button></nav>
+  </div>
+</section>
+
+<div id="touch">
+  <button type="button" id="hold">Pause</button>
+  <div><button type="button" data-hold="bomb">Bomb</button><button type="button" data-hold="missile">Missile</button><button type="button" data-hold="fire" class="big">Gun</button></div>
+</div>
+<div id="stick"><i></i></div>
+
+<script src="js/util.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
